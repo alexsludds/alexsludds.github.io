@@ -1,0 +1,91 @@
+---
+layout: base
+title: Lightmatter | Alex Sludds
+description: Passage EVK50, EVK100, M1000 and L20, the photonic interconnects Alex Sludds worked on at Lightmatter.
+permalink: /lightmatter/
+---
+<section class="statement">
+  <h1>Lightmatter</h1>
+  <p>Photonic architect, 2023 to 2026. I worked on four products that move data between AI chips as light.</p>
+  <nav class="jump" aria-label="Products"><a href="#m1000">M1000</a><a href="#evk50">EVK50</a><a href="#evk100">EVK100</a><a href="#l20">L20</a></nav>
+</section>
+
+<section class="product" id="m1000">
+  <div class="poster p-1000">{% include numerals/1000.svg %}<img class="thing" src="/images/work/m1000.webp" width="1340" height="1220" alt="Passage M1000 package"></div>
+  <div class="body">
+    <h2>Passage M1000</h2>
+    <p>Chips normally send data out through their edges. M1000 stacks them on a photonic interposer, so data can leave from anywhere on the surface.</p>
+    <dl><div><dt>Total bandwidth</dt><dd>114 Tbps</dd></div><div><dt>Fibers</dt><dd>256</dd></div><div><dt>Interposer</dt><dd>4,000 mm²</dd></div><div><dt>Wavelengths per fiber</dt><dd>8</dd></div></dl>
+  </div>
+  <figure class="layers">
+    <img loading="lazy" src="/images/work/m1000-exploded.webp" width="762" height="1079" alt="M1000 pulled apart into four layers">
+    <figcaption>
+      <p style="--y:8%"><strong>Lid</strong><span>Pulls the heat out</span></p>
+      <p style="--y:32%"><strong>34 chiplets</strong><span>1,024 SerDes, placed anywhere on the surface</span></p>
+      <p style="--y:59%"><strong>Photonic interposer</strong><span>Carries data between chiplets as light, and out through 256 fibers</span></p>
+      <p style="--y:85%"><strong>Substrate</strong><span>Power and slower signals</span></p>
+    </figcaption>
+  </figure>
+  <div class="grid">
+    <figure class="tile t5"><span class="pic ink">{% include diagrams/m1000-reticle.svg %}</span><figcaption>One reticle, simplified. Laser light (gold) comes in from off chip and splits through a tree to a 4 × 4 array of banks. Each bank carries eight wavelengths one way: circles send, squares receive. A switch points it north, south, east or west.</figcaption></figure>
+    <figure class="tile t7"><span class="pic ink">{% include diagrams/m1000.svg %}</span><figcaption>Eight reticles stitched into one interposer. The routes are programmable, so the same banks can be pointed at new partners or at a fiber, for data in or out.</figcaption></figure>
+    <figure class="tile t12"><span class="pic"><img loading="lazy" src="/images/work/m1000-board.webp" width="2000" height="1126" alt="The real interposer in its board, eight reticles shining orange to blue"></span><figcaption>The real one: 4,000 mm² of silicon photonics</figcaption></figure>
+  </div>
+  <a class="go" href="https://lightmatter.co/press-release/lightmatter-unveils-passage-m1000-photonic-superchip-worlds-fastest-ai-interconnect/">Read the M1000 announcement</a>
+</section>
+
+<section class="product" id="evk50">
+  <div class="poster p-50">{% include numerals/50.svg %}<img class="thing" loading="lazy" src="/images/work/evk50.webp" width="1048" height="1596" alt="Passage EVK50 package with fiber ribbon"></div>
+  <div class="body">
+    <h2>Passage EVK50</h2>
+    <p>The first link to run sixteen wavelengths in both directions on one fiber. Eight go each way.</p>
+    <dl><div><dt>Per fiber</dt><dd>800 Gbps</dd></div><div><dt>Wavelengths</dt><dd>8 + 8</dd></div><div><dt>Energy, laser included</dt><dd>2.6 pJ/bit</dd></div><div><dt>Validated range</dt><dd>25–105 °C</dd></div></dl>
+  </div>
+  <figure class="wire black">{% include diagrams/evk50.svg %}<figcaption>One fiber, drawn huge. Every color is a wavelength with a microring at each end: circles send, squares receive. Neighboring colors travel in opposite directions.</figcaption></figure>
+  <div class="grid">
+    <figure class="tile t7"><span class="pic wide"><img loading="lazy" src="/images/work/evk50-link.webp" width="1420" height="947" alt="EVK50 test bench beside a glowing spool of fiber"></span><figcaption>The link running through 1 km of fiber</figcaption></figure>
+    <figure class="tile t5"><span class="pic fill"><img loading="lazy" src="/images/work/evk50-packages.webp" width="1200" height="800" alt="Rows of EVK50 packages, each with a fiber ribbon"></span><figcaption>Packages, each with its fiber attached</figcaption></figure>
+  </div>
+  <a class="go" href="https://lightmatter.co/press-release/lightmatter-achieves-world-first-16-wavelength-bidirectional-link-on-single-mode-optical-fiber/">Read about the 16-wavelength link</a>
+</section>
+
+<section class="product" id="evk100">
+  <div class="poster p-100">{% include numerals/100.svg %}<img class="thing" loading="lazy" src="/images/work/evk100.webp" width="1048" height="1654" alt="Passage EVK100 package with fiber pigtails"></div>
+  <div class="body">
+    <h2>Passage EVK100</h2>
+    <p>Demonstrated 100 Gbps PAM4 using microrings, including codesign of MRM/TIA to Tx/Rx SerDes.</p>
+    <dl><div><dt>Per fiber</dt><dd>1.6 Tbps</dd></div><div><dt>Total bandwidth</dt><dd>3.2 Tbps</dd></div><div><dt>Per wavelength</dt><dd>112G PAM4</dd></div><div><dt>Target energy</dt><dd>3.2 pJ/bit</dd></div></dl>
+  </div>
+  <div class="grid">
+    <figure class="tile t7"><span class="pic paper wide"><img loading="lazy" src="/images/work/evk100-bench.webp" width="819" height="591" alt="Two EVK100 boards on a bench frame with loops of fiber"></span><figcaption>Two boards on the bench, linked by fiber</figcaption></figure>
+    <figure class="tile t5"><span class="pic fill"><img loading="lazy" src="/images/work/evk100-board.webp" width="1100" height="889" alt="EVK100 on its evaluation board"></span><figcaption>Up close on the evaluation board</figcaption></figure>
+  </div>
+  <a class="go" href="https://lightmatter.co/press-release/lightmatter-achieves-record-1-6-tbps-per-fiber-to-accelerate-ai-optical-interconnect/">Read about 1.6 Tbps per fiber</a>
+</section>
+
+<section class="product" id="l20">
+  <div class="poster p-20">{% include numerals/20.svg %}<img class="thing" loading="lazy" src="/images/work/l20.webp" width="1834" height="880" alt="Passage L20 module with two fiber ribbons"></div>
+  <div class="body">
+    <h2>Passage L20</h2>
+    <p>A bidirectional optical engine that solders to the board beside the processor, so the package itself doesn’t have to change.</p>
+    <dl><div><dt>Each direction</dt><dd>6.4 Tbps</dd></div><div><dt>Data fibers</dt><dd>32</dd></div><div><dt>Energy</dt><dd>5 pJ/bit</dd></div><div><dt>Volume vs. OSFP</dt><dd>−88%</dd></div></dl>
+  </div>
+  <div class="grid">
+    <figure class="tile t6"><span class="pic yellow even"><img class="fit" loading="lazy" src="/images/work/l20-xpo.webp" width="864" height="556" alt="L20 in an XPO pluggable module"></span><figcaption>XPO module</figcaption></figure>
+    <figure class="tile t6"><span class="pic yellow even"><img class="fit" loading="lazy" src="/images/work/l20-cpx.webp" width="864" height="556" alt="L20 in a CPX socketed module"></span><figcaption>CPX module</figcaption></figure>
+  </div>
+  <a class="go" href="https://lightmatter.com/products/passage-l20/">See L20 at Lightmatter</a>
+</section>
+
+<section class="work">
+  <h2>What I did there</h2>
+  <ul class="more light">
+    <li><strong>Link budgets</strong><span>Created link budgeting methodology including corners, screening, yield</span></li>
+    <li><strong>Ring modulators</strong><span>Designed 50 Gbaud and 100 Gbaud NRZ and PAM4 ring-based modulators for WDM and Ethernet compliance</span></li>
+    <li><strong>200 Gbaud pathfinding</strong><span>Did pathfinding work on 200 Gbaud PAM4 modulators, including a unique modulator design to enable 200 Gbaud</span></li>
+    <li><strong>Vernier filters and interleavers</strong><span>Designed the devices that sort the wavelengths</span></li>
+    <li><strong>Thermal phase shifters</strong><span>Designed a silicon thermal phase shifter with the highest optical power handling</span></li>
+    <li><strong>Bring-up</strong><span>Performed bring-up of OEs. Aided in demos of links to customers</span></li>
+  </ul>
+  <p class="credit">Product images: Lightmatter. Diagrams are mine, drawn from its public Hot Chips 2025 and OFC 2026 talks.</p>
+</section>
