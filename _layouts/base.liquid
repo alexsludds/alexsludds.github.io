@@ -1,88 +1,46 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>{{ page.title }}</title>
-
-  <meta name="author" content="{{ site.name }}" />
-  <meta name="description" content="{{ site.description }}" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-
-  <link rel="alternate" type="application/rss+xml" href="/atom.xml" />
-
-  <link href="/vendor/css/bootstrap.min.css" rel="stylesheet">
-  <link href="/vendor/css/font-awesome.min.css" rel="stylesheet">
-  <link href="/vendor/css/academicons.min.css" rel="stylesheet">
-  <link href="/vendor/pygments/default.css" rel="stylesheet">
-  <link href="/css/bamos.css" rel="stylesheet">
-  <link href="/css/sharingbuttons.css" rel="stylesheet">
-
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="author" content="Alex Sludds">
+  <meta name="description" content="{{ page.description | default: 'Alex Sludds designs silicon photonics and analog electronics for optical links.' }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://alexsludds.github.io/images/work/3d-n_frontend.webp">
+  <link rel="alternate" type="application/rss+xml" href="/atom.xml">
+  <link rel="preload" href="/fonts/HostGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v={{ site.time | date: "%s" }}">
 </head>
 <body>
-	<div class="navbar navbar-default navbar-fixed-top">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-10 col-md-offset-1">
-					<div class="navbar-header">
-						  <a href="/" class="navbar-brand">
-                  <div>
-                      <img src="/images/me.jpg" class="img-circle"></img>
-                      Alex Sludds
-                  </div>
-              </a>
-						<button class="navbar-toggle" type="button" data-toggle="collapse"
-                    data-target="#navbar-main">
-							<span class="icon-bar"></span>
-							<span class="icon-bar"></span>
-							<span class="icon-bar"></span>
-						</button>
-					</div>
-					<div class="navbar-collapse collapse" id="navbar-main">
-						<ul class="nav navbar-nav">
-						</ul>
-						<ul class="nav navbar-nav navbar-right" style="font-size: 1.5em">
-							<li>
-								<a href="http://github.com/alexsludds" target="_blank">
-									<i class="fa fa-lg fa-github"></i></a>
-							</li>
-							<li>
-								  <a href="/widgets/" title="Widgets">
-									<i class="fa fa-lg fa-wrench"></i></a>
-							</li>
-              <li>
-                <a href="https://scholar.google.com/citations?user=xQ3bAK0AAAAJ&hl=en" target="_blank">
-                  <i class="ai ai-google-scholar"></i></a>
-              </li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="name" href="/">Alex Sludds</a>
+    <nav aria-label="Main">
+      <a href="/amd/"{% if page.url == '/amd/' %} aria-current="page"{% endif %}>AMD</a>
+      <a href="/lightmatter/"{% if page.url == '/lightmatter/' %} aria-current="page"{% endif %}>Lightmatter</a>
+      <a href="/#code">Code</a>
+      <a href="/#research">Research</a>
+      <a href="/widgets/"{% if page.url contains '/widgets/' %} aria-current="page"{% endif %}>Widgets</a>
+      <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+  </header>
 
-  {{ content }}
+  <main id="main">
+{{ content }}
+  </main>
 
-  <script src="/js/sp.js"></script>
-  <script src="/vendor/js/jquery.min.js"></script>
-  <script src="/vendor/js/bootstrap.min.js"></script>
-  <script src="/vendor/js/anchor.min.js"></script>
-  <script src="/vendor/js/jquery.toc.js"></script>
-  <script type="text/javascript">
-   (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-   (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-   m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-   })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-   ga('create', 'UA-102191838-1', 'auto');
-   ga('send', 'pageview');
-
-   $("#toc").toc({
-       'headings': 'h2,h3'
-   });
-   anchors.add('h2,h3');
-  </script>
-
+  <footer class="foot">
+    <a class="mail" href="mailto:alexsludds@gmail.com">alexsludds@gmail.com</a>
+    <ul>
+      <li><a href="https://github.com/alexsludds">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user=xQ3bAK0AAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/alexander-sludds-22651a226/">LinkedIn</a></li>
+      <li><a href="/data/Alex_Resume.pdf">Resume (PDF)</a></li>
+    </ul>
+  </footer>
+  <script src="/js/site.js?v={{ site.time | date: "%s" }}" defer></script>
+  <script src="/js/motion.js?v={{ site.time | date: "%s" }}" defer></script>
 </body>
-
 </html>
