@@ -443,5 +443,5 @@ figure.t5,figure.t7{display:flex;flex-direction:column}
 .eye{background:var(--black)}.eye img{height:106%;width:auto;min-width:118%;max-width:none;object-fit:cover}
 .weave{background:var(--yellow);display:grid;grid-template-columns:repeat(8,1fr)}
 .weave i{aspect-ratio:1;background:url(/images/work/band-tile.svg) center/100.6%;rotate:var(--r,0deg)}.weave .q{--r:90deg}
-.motion .weave i{transition:rotate .7s cubic-bezier(.6,0,.1,1)}.motion .weave .turning{z-index:1}
+.weave canvas{max-width:none;display:block}
 @media (max-width:760px){.band{height:75vw}.weave{grid-template-columns:repeat(4,1fr)}}

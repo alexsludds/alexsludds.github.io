@@ -255,19 +255,50 @@
   band('.eye', function (box, p, b) {                                  // the scope sweeps
     var n = box.firstElementChild; n.style.transform = 'translateX(' + ((b.width - n.offsetWidth) * p).toFixed(1) + 'px)';
   });
-  $('.weave').forEach(function (box) {                                 // a new pattern on every visit, and tiles that turn
-    var tiles = $('i', box), on = false, timer;
-    tiles.forEach(function (t) { t.turn = Math.random() < .5 ? 0 : 1; t.style.setProperty('--r', t.turn * 90 + 'deg'); });
-    function spin(t) {
-      t.classList.add('turning'); t.style.setProperty('--r', ++t.turn * 90 + 'deg');
-      clearTimeout(t.wait); t.wait = setTimeout(function () { t.classList.remove('turning'); }, 720);
+  $('.weave').forEach(function (box) {                                 // a new pattern on every visit, and tiles that lift, turn and click into place
+    var cv = document.createElement('canvas'), c = cv.getContext('2d'), art = new Image(), pic = document.createElement('canvas');
+    var T, D, cols, rows = 3, tiles = [], on = false, timer, busy = false, under = -1, TURN = 520;
+    for (var i = 0; i < 24; i++) tiles.push({ n: Math.random() < .5 ? 0 : 1, t: 0 });
+    function size() {                                                  // one canvas, tiles a whole and even number of device pixels: no seams
+      D = devicePixelRatio || 1; cols = innerWidth <= 760 ? 4 : 8;
+      T = 2 * Math.ceil(box.clientWidth * D / cols / 2);
+      cv.width = T * cols; cv.height = T * rows; cv.style.width = cv.width / D + 'px'; cv.style.height = cv.height / D + 'px';
+      pic.width = pic.height = T; pic.getContext('2d').drawImage(art, 0, 0, T, T);
+      draw(performance.now());
     }
-    box.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse' && e.target.tagName === 'I') spin(e.target); });
-    box.addEventListener('click', function (e) { if (e.target.tagName === 'I') spin(e.target); });
-    new IntersectionObserver(function (es) {
-      on = es[0].isIntersecting; clearInterval(timer);
-      if (on) timer = setInterval(function () { spin(tiles[(Math.random() * tiles.length) | 0]); }, 900);
-    }).observe(box);
+    function put(i, turn, k) {
+      c.setTransform(1, 0, 0, 1, (i % cols + .5) * T, (Math.floor(i / cols) + .5) * T);
+      c.rotate(turn * Math.PI / 2); c.scale(k, k); c.drawImage(pic, -T / 2, -T / 2);
+    }
+    function draw(now) {
+      var moving = [];
+      c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#ffba1a'; c.fillRect(0, 0, cv.width, cv.height);
+      for (var i = 0; i < cols * rows; i++) {
+        var o = tiles[i], p = o.t ? (now - o.t) / TURN : 1;
+        if (p < 1) moving.push([i, Math.max(0, p)]); else { o.t = 0; put(i, o.n, 1); }
+      }
+      moving.forEach(function (m) { put(m[0], tiles[m[0]].n - 1 + m[1] * m[1] * (3 - 2 * m[1]), 1 - .14 * Math.sin(Math.PI * m[1])); });
+      busy = moving.length > 0;
+      if (busy) requestAnimationFrame(draw);
+    }
+    function spin(i) {
+      var o = tiles[i]; if (!o || o.t) return;
+      o.n = o.n % 4 + 1; o.t = performance.now();
+      if (!busy) { busy = true; requestAnimationFrame(draw); }
+    }
+    function hit(e) { var b = cv.getBoundingClientRect(); return Math.floor((e.clientX - b.left) * D / T) + cols * Math.floor((e.clientY - b.top) * D / T); }
+    art.onload = function () {
+      box.textContent = ''; box.appendChild(cv); size();
+      new ResizeObserver(size).observe(box);
+      box.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var i = hit(e); if (i !== under) { under = i; spin(i); } });
+      box.addEventListener('pointerleave', function () { under = -1; });
+      box.addEventListener('click', function (e) { spin(hit(e)); });
+      new IntersectionObserver(function (es) {
+        on = es[0].isIntersecting; clearInterval(timer);
+        if (on) timer = setInterval(function () { spin((Math.random() * cols * rows) | 0); }, 1600);
+      }).observe(box);
+    };
+    art.src = '/images/work/band-tile.svg';
   });
 
   /* ---------- small things ---------- */

@@ -49,6 +49,6 @@ def tile():
     cols = ('#0b0b0d', '#f75fa0', '#f3ecdf', '#2727c7', '#f3ecdf', '#f75fa0', '#0b0b0d', '#ffba1a'); s = ''
     for c in (0, 100):
         for i, b in enumerate(cols): s += '<circle cx="%d" cy="%d" r="%.2f" fill="%s"/>' % (c, c, 86-i*72/7, b)
-    open(os.path.join(WORK, 'band-tile.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#ffba1a" d="M0 0h100v100H0z"/>%s</svg>\n' % s)
+    open(os.path.join(WORK, 'band-tile.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 100 100"><path fill="#ffba1a" d="M0 0h100v100H0z"/>%s</svg>\n' % s)
 
 inks(); rays(); eye(); tile()
